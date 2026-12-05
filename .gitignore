@@ -45,3 +45,5 @@ Leads.xlsx
 
 # graphify: generated knowledge graph, local analysis only
 graphify-out/
+# Per-project running notes
+CLAUDE_NOTES.md
