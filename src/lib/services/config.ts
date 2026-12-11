@@ -124,7 +124,7 @@ export async function getIntegrationConfig(): Promise<IntegrationConfig> {
       // 50s keeps a Vercel Hobby function (killed at 60s) safely inside its
       // limit. Raise it towards 280 on Pro to fit more gap waits per run.
       maxRuntimeSeconds: asNumber(get('outreach.max_runtime_seconds'), 50),
-      closeAfterFollowup2Days: asNumber(get('outreach.close_after_followup2_days'), 14),
+      closeAfterFollowup2Days: asNumber(get('outreach.close_after_followup2_days'), 0),
       dailyCapAlertEmail: asString(get('outreach.daily_cap_alert_email')),
       // On: an initial whose draft is not in the lead's target language is
       // HELD (skipped, not failed) until a native version lands. Off: it

@@ -376,7 +376,7 @@ export function SettingsForm({ values }: { values: Record<string, unknown> }) {
               inputMode="numeric"
               min={0}
               max={365}
-              defaultValue={num('outreach.close_after_followup2_days', 14)}
+              defaultValue={num('outreach.close_after_followup2_days', 0)}
             />
           </Field>
 

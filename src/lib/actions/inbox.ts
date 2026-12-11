@@ -165,12 +165,15 @@ export async function setInboundSentiment(
     await admin.from('replies').update({ sentiment }).eq('id', message.reply_id);
   }
 
-  if (sentiment === 'unsubscribe' && message?.lead_id) {
+  // A human marking a reply negative or unsubscribe is the one way a reply
+  // closes a lead.
+  if ((sentiment === 'unsubscribe' || sentiment === 'negative') && message?.lead_id) {
     await admin
       .from('lead_pipeline')
       .update({
         closed: new Date().toISOString(),
-        closed_reason: 'Recipient asked to be removed',
+        closed_reason:
+          sentiment === 'unsubscribe' ? 'Recipient asked to be removed' : 'Marked negative by an administrator',
         auto_followups: false,
       })
       .eq('lead_id', message.lead_id);

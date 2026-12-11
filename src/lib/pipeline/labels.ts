@@ -172,8 +172,8 @@ export const NEXT_STEP_META: Record<PipelineNextStep, NextStepMeta> = {
     automatable: true,
   },
   close_workflow: {
-    label: 'Close Workflow',
-    hint: 'The prospect replied or the sequence is exhausted. Close it out.',
+    label: 'Review Reply',
+    hint: 'The prospect replied, or the sequence is exhausted. Nothing closes by itself: read it and close the lead yourself if it is over.',
     tone: 'success',
     automatable: false,
   },

@@ -340,17 +340,14 @@ export async function createReply(input: {
     actorId: input.actorId ?? null,
   });
 
-  // An unsubscribe is terminal. Closing the workflow is what actually
-  // guarantees no follow-up fires; the replied stamp alone only changes the
-  // next step, and leaving it there invites someone to reopen the sequence.
+  // Ingestion never closes a lead: only the operator does, by marking the reply
+  // negative or unsubscribe in the inbox (setInboundSentiment) or pressing
+  // Close. An automatic unsubscribe guess only switches follow-ups off, which
+  // is reversible, because a wrong guess must not bury a live conversation.
   if (input.sentiment === 'unsubscribe') {
     await admin
       .from('lead_pipeline')
-      .update({
-        closed: new Date().toISOString(),
-        closed_reason: 'Recipient asked to be removed',
-        auto_followups: false,
-      })
+      .update({ auto_followups: false })
       .eq('lead_id', input.leadId);
   }
 

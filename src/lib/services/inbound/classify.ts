@@ -109,6 +109,9 @@ const AUTO_SUBJECT_PATTERNS = [
   /^\s*(re:\s*)?on (annual )?leave/i,
   /^\s*(re:\s*)?vacation/i,
   /^\s*(re:\s*)?thank you for (your|contacting)/i,
+  /^\s*(re:\s*)?(we('| ha)ve|we) received (your|the)\b/i,
+  /^\s*(re:\s*)?(your )?(request|enquiry|inquiry|message|email) (has been|was|is) (received|logged|registered)/i,
+  /^\s*(re:\s*)?(confirmation|confirmare|bestätigung)\b/i,
   /\[ticket[\s#]/i,
   /case\s*#?\d+\s*(opened|created|received)/i,
 ];
@@ -139,6 +142,12 @@ export function isAutoReply(raw: RawInbound): boolean {
   // Microsoft and Google both set this on OOF replies.
   if (header(raw.headers, 'x-ms-exchange-inbox-rules-loop')) return true;
   if (header(raw.headers, 'feedback-id')) return true;
+
+  // A person never answers from a no-reply mailbox.
+  if (/\b(no[-_.]?reply|do[-_.]?not[-_.]?reply|donotreply)\b/i.test(raw.from)) return true;
+
+  // A message with no text at all is an acknowledgement robot, not a person.
+  if (stripQuotedText(raw.text) === '' && (raw.text ?? '').trim().length < 5) return true;
 
   const subject = raw.subject ?? '';
   return AUTO_SUBJECT_PATTERNS.some((pattern) => pattern.test(subject));
