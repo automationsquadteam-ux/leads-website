@@ -154,6 +154,7 @@ export interface Database {
           city: string | null;
           country: string | null;
           niche: string | null;
+          owner_name: string | null;
           source: string | null;
           status: LeadStatus;
           research_summary: string | null;
@@ -189,6 +190,7 @@ export interface Database {
           city?: string | null;
           country?: string | null;
           niche?: string | null;
+          owner_name?: string | null;
           source?: string | null;
           status?: LeadStatus;
           research_summary?: string | null;
